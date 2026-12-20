@@ -1,0 +1,74 @@
+/* الخلفية في الوضع النهاري (Light Mode) */
+body {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.1) 0px, transparent 38%),
+    radial-gradient(circle at 88% 14%, rgba(245, 158, 11, 0.12) 0px, transparent 40%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* الخلفية في الوضع الليلي (Dark Mode) */
+html.dark body {
+  background-color: #090d16;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.15) 0px, transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(245, 162, 11, 0.14) 0px, transparent 42%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* الكروت الزجاجية */
+.soft-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  box-shadow: 0 20px 45px -18px rgba(15, 23, 42, 0.08);
+  transition: all 0.3s ease;
+}
+
+html.dark .soft-card {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.6);
+}
+
+/* حقول الإدخال */
+.studio-input {
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.85rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.875rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.studio-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+html.dark .studio-input {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark .studio-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* تأثير التفاعل مع الكروت */
+.cipher-card {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cipher-card:hover {
+  transform: translateY(-4px);
+  border-color: #2563eb;
+}
