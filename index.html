@@ -1,413 +1,164 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="light">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CipherVault | Cryptography & Cryptanalysis Studio</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-  
-  <!-- CryptoJS Library for AES -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  
-  <!-- ربط ملف التنسيقات الخارجي -->
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherVault | Cryptography Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="min-h-screen flex flex-col antialiased transition-colors duration-300 text-slate-900 dark:text-slate-100">
+<body>
+    <div class="ambient-glow"></div>
 
-  <!-- Top Navigation Bar -->
-  <nav class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-pink-200/60 dark:border-slate-800 transition-colors">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <button type="button" id="nav-brand" class="flex items-center gap-3 text-left group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 via-pink-500 to-emerald-500 p-[2px] shadow-sm">
-          <div class="w-full h-full bg-white dark:bg-slate-900 rounded-[10px] flex items-center justify-center">
-            <svg class="w-5 h-5 text-pink-600 dark:text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </div>
-        </div>
-        <div>
-          <span class="font-extrabold text-lg tracking-tight group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">CipherVault</span>
-          <span class="hidden sm:inline-block ml-2 text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Pro Lab v3.0</span>
-        </div>
-      </button>
+    <main class="app-shell">
+        <!-- VIEW 1: WELCOME / OVERVIEW -->
+        <section id="viewWelcome" class="view active">
+            <div class="welcome-wrap">
+                <div class="lab-pill">
+                    <span class="amber-dot"></span>
+                    Interactive Cryptography &amp; Data Security Lab
+                </div>
 
-      <div class="flex items-center gap-3">
-        <!-- Step Breadcrumbs -->
-        <div class="hidden md:flex items-center gap-2 text-xs font-semibold">
-          <button type="button" data-nav="welcome" class="step-pill px-3 py-1.5 rounded-full transition-all bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm">1. Overview</button>
-          <span class="text-slate-300 dark:text-slate-600">/</span>
-          <button type="button" data-nav="select" class="step-pill px-3 py-1.5 rounded-full transition-all text-slate-600 dark:text-slate-300 hover:bg-pink-50 dark:hover:bg-slate-800">2. Algorithms</button>
-          <span class="text-slate-300 dark:text-slate-600">/</span>
-          <button type="button" data-nav="workspace" class="step-pill px-3 py-1.5 rounded-full transition-all text-slate-600 dark:text-slate-300 hover:bg-pink-50 dark:hover:bg-slate-800">3. Workspace</button>
-        </div>
+                <h1 class="hero-title">
+                    Welcome to<br>
+                    <span class="brand-gradient">CipherVault</span>
+                </h1>
 
-        <!-- Dark / Light Mode Toggle -->
-        <button id="theme-toggle" type="button" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:ring-2 hover:ring-pink-400 transition-all">
-          <!-- Sun Icon (Dark Mode) -->
-          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <!-- Moon Icon (Light Mode) -->
-          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  </nav>
+                <p class="hero-desc">
+                    Cryptography is the science of protecting information by transforming
+                    readable plaintext into unreadable ciphertext using mathematical algorithms
+                    and secret keys. Explore classical substitutions, matrix transformations,
+                    transpositions, hashing, and modern symmetric &amp; asymmetric encryption in one clean studio.
+                </p>
 
-  <!-- Main Container -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
+                <div class="overview-cards">
+                    <div class="overview-card">
+                        <h3>Classical &amp; Mechanical Ciphers</h3>
+                        <p>Vigenère, One-Time Pad (Vernam), Rail Fence, Jefferson Disk, Playfair, and Caesar ciphers.</p>
+                    </div>
 
-    <!-- ==================== VIEW 1: WELCOME ==================== -->
-    <section id="view-welcome" class="view-section">
-      <div class="soft-card rounded-3xl p-8 sm:p-12 text-center max-w-3xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold mb-6">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Cryptography &amp; Cryptanalysis Interactive Lab</span>
-        </div>
+                    <div class="overview-card highlight-amber">
+                        <h3>Linear Algebra</h3>
+                        <p>Hill Cipher using invertible 2×2 modular matrices modulo 26.</p>
+                    </div>
 
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
-          Welcome to <span class="bg-gradient-to-r from-rose-500 via-pink-500 to-emerald-500 bg-clip-text text-transparent">CipherVault</span>
-        </h1>
+                    <div class="overview-card">
+                        <h3>Modern Standards &amp; Hashing</h3>
+                        <p>Public-key RSA encryption, AES-256-GCM authenticated blocks, and SHA-2 family digests.</p>
+                    </div>
+                </div>
 
-        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8">
-          Explore classical ciphers, cryptanalysis attacks (Brute-Force), digram matrix substitutions, linear algebra ciphers, and modern symmetric &amp; asymmetric encryption standards.
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left mb-10">
-          <div class="p-4 rounded-2xl bg-pink-50/80 dark:bg-pink-950/30 border border-pink-200/70 dark:border-pink-800/50">
-            <div class="text-pink-700 dark:text-pink-300 font-bold text-sm mb-1">Classical &amp; Attacks</div>
-            <p class="text-xs text-slate-600 dark:text-slate-400">Caesar Cipher with 26-key Brute Force Attack, Playfair 5×5 Grid, Vigenère &amp; OTP.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
-            <div class="text-emerald-800 dark:text-emerald-300 font-bold text-sm mb-1">Linear Algebra</div>
-            <p class="text-xs text-slate-600 dark:text-slate-400">Hill Cipher using invertible 2×2 modular key matrices.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-            <div class="text-slate-800 dark:text-slate-200 font-bold text-sm mb-1">Modern Standards</div>
-            <p class="text-xs text-slate-600 dark:text-slate-400">Asymmetric RSA public-key math and AES block encryption.</p>
-          </div>
-        </div>
-
-        <button type="button" id="btn-start" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-emerald-500 hover:opacity-95 text-white font-bold text-base shadow-lg shadow-pink-500/20 transition-all active:scale-[0.98]">
-          <span>Launch Cryptography Lab</span>
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: CIPHER SELECTION ==================== -->
-    <section id="view-select" class="view-section hidden">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-        <div>
-          <span class="text-xs font-mono font-bold uppercase tracking-wider text-pink-600 dark:text-pink-400">Step 1 of 2</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Select a Cryptographic Algorithm</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Ordered from foundational classical attacks to modern encryption.</p>
-        </div>
-        <button type="button" id="btn-back-welcome" class="self-start sm:self-auto text-xs font-bold px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-pink-400 transition-colors">
-          ← Back to Overview
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- 1. Caesar + Attack (NEW - FIRST) -->
-        <button type="button" data-choose-cipher="caesar" class="cipher-card soft-card rounded-3xl p-6 text-left flex flex-col justify-between group border-2 border-rose-400/50 dark:border-rose-500/40">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-2xl bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 flex items-center justify-center font-mono font-bold text-sm">CSR</span>
-              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-semibold">+ BRUTE FORCE</span>
+                <button id="goToAlgosBtn" class="btn-cta" type="button">
+                    Choose Encryption Method <span>→</span>
+                </button>
             </div>
-            <h3 class="text-lg font-extrabold group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">Caesar Cipher &amp; Attack</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-              Monoalphabetic shift cipher with an integrated <strong>Cryptanalysis Brute-Force Attack</strong> testing all 26 shifts simultaneously.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs font-bold text-pink-600 dark:text-pink-400">
-            <span>Open Caesar &amp; Attack Lab</span>
-            <span>→</span>
-          </div>
-        </button>
+        </section>
 
-        <!-- 2. Playfair (NEW - SECOND) -->
-        <button type="button" data-choose-cipher="playfair" class="cipher-card soft-card rounded-3xl p-6 text-left flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">PLF</span>
-              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold">5×5 DIGRAPH</span>
+        <!-- VIEW 2: ALGORITHM DIRECTORY -->
+        <section id="viewDirectory" class="view hidden">
+            <div class="dir-header">
+                <h2>Select a Cryptographic Algorithm</h2>
+                <p class="dir-sub">
+                    Click any cipher card below to open its dedicated key configuration and workspace.
+                </p>
+                <button id="backToOverviewBtn" class="btn-back-pill" type="button">
+                    ← Back to Overview
+                </button>
             </div>
-            <h3 class="text-lg font-extrabold group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">Playfair Cipher</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-              Digraph substitution cipher using a 5×5 key square (I/J combined) to defeat single-letter frequency analysis.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs font-bold text-pink-600 dark:text-pink-400">
-            <span>Open Playfair Studio</span>
-            <span>→</span>
-          </div>
-        </button>
 
-        <!-- 3. Vigenere -->
-        <button type="button" data-choose-cipher="vigenere" class="cipher-card soft-card rounded-3xl p-6 text-left flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-2xl bg-pink-50 dark:bg-pink-950/70 border border-pink-200 dark:border-pink-800 text-pink-700 dark:text-pink-400 flex items-center justify-center font-mono font-bold text-sm">VIG</span>
-              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-pink-50 dark:bg-pink-950 text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-pink-800 font-semibold">MOD 26</span>
+            <div id="algoGrid" class="algo-grid"></div>
+        </section>
+
+        <!-- VIEW 3: CIPHER WORKSPACE STUDIO -->
+        <section id="viewStudio" class="view hidden">
+            <div class="studio-top">
+                <button id="changeAlgoBtn" class="link-back" type="button">
+                    ← Change Cipher Algorithm
+                </button>
+
+                <div class="studio-title-row">
+                    <h2 id="studioTitle">Vigenère Cipher</h2>
+                    <span id="studioBadge" class="mod-badge">MOD 26</span>
+                </div>
+
+                <div id="modeSwitchWrap" class="mode-switch">
+                    <button id="modeEncryptBtn" class="mode-btn active" type="button">Encrypt</button>
+                    <button id="modeDecryptBtn" class="mode-btn" type="button">Decrypt</button>
+                </div>
             </div>
-            <h3 class="text-lg font-extrabold group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">Vigenère Cipher</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-              Polyalphabetic substitution using a repeating keyword across multiple shifted Caesar alphabets.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs font-bold text-pink-600 dark:text-pink-400">
-            <span>Open Vigenère Studio</span>
-            <span>→</span>
-          </div>
-        </button>
 
-        <!-- 4. OTP -->
-        <button type="button" data-choose-cipher="otp" class="cipher-card soft-card rounded-3xl p-6 text-left flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">OTP</span>
-              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold">VERNAM / XOR</span>
+            <div class="studio-card">
+                <!-- KEY CONFIGURATION -->
+                <div class="key-panel">
+                    <div class="key-panel-head">
+                        <div class="step-label">
+                            <span class="step-num">1</span>
+                            <span>KEY CONFIGURATION</span>
+                        </div>
+                        <div class="key-head-btns">
+                            <div id="extraKeyBtns" class="extra-key-btns"></div>
+                            <button id="loadExampleBtn" class="btn-example" type="button">
+                                Load Example
+                            </button>
+                        </div>
+                    </div>
+
+                    <label id="keyLabel" for="keyInput" class="field-caption">Keyword (A-Z)</label>
+                    <input id="keyInput" type="text" placeholder="CIPHER" autocomplete="off">
+                    <small id="keyHint" class="field-hint"></small>
+
+                    <!-- RSA KEYPAIR PANEL -->
+                    <div id="rsaDrawer" class="rsa-drawer hidden">
+                        <div class="rsa-item">
+                            <div class="rsa-item-head">
+                                <span>Public Key (Encrypt)</span>
+                                <button id="usePubBtn" type="button" class="mini-tag-btn">Use Public</button>
+                            </div>
+                            <textarea id="rsaPubField" rows="2" readonly placeholder="Generate RSA keys first..."></textarea>
+                        </div>
+                        <div class="rsa-item">
+                            <div class="rsa-item-head">
+                                <span>Private Key (Decrypt)</span>
+                                <button id="usePrivBtn" type="button" class="mini-tag-btn">Use Private</button>
+                            </div>
+                            <textarea id="rsaPrivField" rows="2" readonly placeholder="Generate RSA keys first..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INPUT TEXT -->
+                <div class="io-block">
+                    <div class="io-head">
+                        <label id="inputLabel" for="plaintextInput" class="section-cap">INPUT TEXT</label>
+                        <button id="swapBtn" type="button" class="copy-link">Swap ↑↓</button>
+                    </div>
+                    <textarea id="plaintextInput" rows="4" placeholder="Enter your text here..."></textarea>
+                </div>
+
+                <!-- RESULT OUTPUT -->
+                <div class="io-block">
+                    <div class="io-head">
+                        <label id="outputLabel" for="ciphertextOutput" class="section-cap">RESULT OUTPUT</label>
+                        <button id="copyBtn" type="button" class="copy-link">Copy</button>
+                    </div>
+                    <textarea id="ciphertextOutput" rows="4" readonly placeholder="Processed output appears here..."></textarea>
+                </div>
+
+                <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+                <!-- BOTTOM ACTIONS -->
+                <div class="studio-footer">
+                    <button id="clearBtn" class="btn-clear" type="button">Clear</button>
+                    <button id="runBtn" class="btn-cta btn-run" type="button">Run Algorithm</button>
+                </div>
             </div>
-            <h3 class="text-lg font-extrabold group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">One-Time Pad</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-              Information-theoretically unbreakable cipher combining plaintext with a truly random equal-length key.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs font-bold text-pink-600 dark:text-pink-400">
-            <span>Open OTP Studio</span>
-            <span>→</span>
-          </div>
-        </button>
+        </section>
+    </main>
 
-        <!-- 5. Hill Cipher -->
-        <button type="button" data-choose-cipher="hill" class="cipher-card soft-card rounded-3xl p-6 text-left flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-2xl bg-pink-50 dark:bg-pink-950/70 border border-pink-200 dark:border-pink-800 text-pink-700 dark:text-pink-400 flex items-center justify-center font-mono font-bold text-sm">HILL</span>
-              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-pink-50 dark:bg-pink-950 text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-pink-800 font-semibold">2×2 MATRIX</span>
-            </div>
-            <h3 class="text-lg font-extrabold group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">Hill Cipher</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-              Polygraphic cipher based on linear algebra, multiplying letter vectors by an invertible 2×2 matrix mod 26.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs font-bold text-pink-600 dark:text-pink-400">
-            <span>Open Hill Studio</span>
-            <span>→</span>
-          </div>
-        </button>
-
-        <!-- 6. RSA -->
-        <button type="button" data-choose-cipher="rsa" class="cipher-card soft-card rounded-3xl p-6 text-left flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">RSA</span>
-              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold">ASYMMETRIC</span>
-            </div>
-            <h3 class="text-lg font-extrabold group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">RSA Algorithm</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-              Public-key cryptosystem utilizing prime numbers (p, q), Euler's totient φ(n), and modular exponentiation.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs font-bold text-pink-600 dark:text-pink-400">
-            <span>Open RSA Studio</span>
-            <span>→</span>
-          </div>
-        </button>
-
-        <!-- 7. AES -->
-        <button type="button" data-choose-cipher="aes" class="cipher-card soft-card rounded-3xl p-6 text-left flex flex-col justify-between group md:col-span-2 lg:col-span-3">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-100 to-emerald-100 dark:from-pink-950 dark:to-emerald-950 border border-pink-200 dark:border-pink-800 flex items-center justify-center font-mono font-bold text-sm">AES</span>
-              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-semibold">SYMMETRIC BLOCK</span>
-            </div>
-            <h3 class="text-lg font-extrabold group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">Advanced Encryption Standard (AES-256)</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-              Global symmetric encryption standard securing modern communications using secret passphrases.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs font-bold text-pink-600 dark:text-pink-400">
-            <span>Open AES Studio</span>
-            <span>→</span>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 3: WORKSPACE ==================== -->
-    <section id="view-workspace" class="view-section hidden">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div>
-          <button type="button" id="btn-change-cipher" class="inline-flex items-center gap-1.5 text-xs font-bold text-pink-600 dark:text-pink-400 hover:underline mb-1">
-            <span>← Change Cipher Algorithm</span>
-          </button>
-          <div class="flex items-center gap-3">
-            <h2 id="ws-title" class="text-2xl sm:text-3xl font-extrabold">Caesar Cipher</h2>
-            <span id="ws-badge" class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">SHIFT</span>
-          </div>
-        </div>
-
-        <!-- Mode Selector (Encrypt / Decrypt / Attack) -->
-        <div class="inline-flex p-1.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-pink-200/80 dark:border-slate-700 shadow-sm self-start sm:self-auto">
-          <button id="mode-encrypt" type="button" class="mode-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-sm">
-            Encrypt
-          </button>
-          <button id="mode-decrypt" type="button" class="mode-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-300">
-            Decrypt
-          </button>
-          <button id="mode-attack" type="button" class="mode-btn hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-rose-600 dark:text-rose-400">
-            ⚡ Brute-Force Attack
-          </button>
-        </div>
-      </div>
-
-      <div class="soft-card rounded-3xl p-6 sm:p-8 space-y-6">
-        <!-- Key Configuration Area -->
-        <div class="p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-pink-600 text-white inline-flex items-center justify-center text-[11px]">1</span>
-              <span>Key &amp; Parameters</span>
-            </h3>
-            <button id="btn-load-sample" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 hover:bg-emerald-100 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition-colors">
-              Load Sample
-            </button>
-          </div>
-
-          <!-- Dynamic Key Panels -->
-          <!-- Caesar Panel -->
-          <div id="panel-caesar" class="cipher-panel space-y-2">
-            <label for="caesar-shift" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Shift Value (0 - 25) <span class="text-slate-400 font-normal">(Disabled in Brute-Force Attack mode)</span></label>
-            <input id="caesar-shift" type="number" min="0" max="25" value="3" class="studio-input w-full sm:w-48" />
-          </div>
-
-          <!-- Playfair Panel -->
-          <div id="panel-playfair" class="cipher-panel hidden space-y-3">
-            <div>
-              <label for="playfair-key" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Keyword (Letters only, I/J treated as I)</label>
-              <input id="playfair-key" type="text" placeholder="e.g., MONARCHY" class="studio-input w-full uppercase" />
-            </div>
-            <div>
-              <span class="block text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-1.5">Generated 5×5 Key Matrix:</span>
-              <div id="playfair-matrix-grid" class="grid grid-cols-5 gap-1.5 max-w-[220px] font-mono text-xs font-bold text-center"></div>
-            </div>
-          </div>
-
-          <!-- Vigenere Panel -->
-          <div id="panel-vigenere" class="cipher-panel hidden">
-            <label for="vig-key" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Keyword (Letters A-Z)</label>
-            <input id="vig-key" type="text" placeholder="e.g., LEMON" class="studio-input w-full uppercase" />
-          </div>
-
-          <!-- OTP Panel -->
-          <div id="panel-otp" class="cipher-panel hidden space-y-2">
-            <div class="flex justify-between items-center">
-              <label for="otp-key" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Random Key (Must be ≥ plaintext length)</label>
-              <button type="button" id="btn-gen-otp" class="text-xs font-bold text-pink-600 dark:text-pink-400 hover:underline">Generate Random Key</button>
-            </div>
-            <input id="otp-key" type="text" placeholder="Enter or generate key..." class="studio-input w-full uppercase" />
-          </div>
-
-          <!-- Hill Panel -->
-          <div id="panel-hill" class="cipher-panel hidden space-y-2">
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">2×2 Invertible Key Matrix (mod 26)</label>
-            <div class="grid grid-cols-2 gap-2 max-w-[180px]">
-              <input id="hill-a" type="number" value="3" class="studio-input text-center" />
-              <input id="hill-b" type="number" value="3" class="studio-input text-center" />
-              <input id="hill-c" type="number" value="2" class="studio-input text-center" />
-              <input id="hill-d" type="number" value="5" class="studio-input text-center" />
-            </div>
-          </div>
-
-          <!-- RSA Panel -->
-          <div id="panel-rsa" class="cipher-panel hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="rsa-p" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Prime p</label>
-              <input id="rsa-p" type="number" value="61" class="studio-input w-full" />
-            </div>
-            <div>
-              <label for="rsa-q" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Prime q</label>
-              <input id="rsa-q" type="number" value="53" class="studio-input w-full" />
-            </div>
-            <div>
-              <label for="rsa-e" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Public Exponent e</label>
-              <input id="rsa-e" type="number" value="17" class="studio-input w-full" />
-            </div>
-          </div>
-
-          <!-- AES Panel -->
-          <div id="panel-aes" class="cipher-panel hidden">
-            <label for="aes-key" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Secret Passphrase</label>
-            <input id="aes-key" type="text" placeholder="Enter strong secret passphrase..." class="studio-input w-full" />
-          </div>
-        </div>
-
-        <!-- Input & Output Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Input -->
-          <div class="space-y-2">
-            <div class="flex justify-between items-center">
-              <label for="input-text" class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                <span class="w-5 h-5 rounded-full bg-pink-600 text-white inline-flex items-center justify-center text-[11px]">2</span>
-                <span id="input-label">Plaintext Input</span>
-              </label>
-              <button type="button" id="btn-clear" class="text-xs text-slate-400 hover:text-rose-500 font-semibold">Clear</button>
-            </div>
-            <textarea id="input-text" rows="5" placeholder="Type your message here..." class="studio-input w-full resize-none font-mono text-sm"></textarea>
-          </div>
-
-          <!-- Output -->
-          <div class="space-y-2">
-            <div class="flex justify-between items-center">
-              <label for="output-text" class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white inline-flex items-center justify-center text-[11px]">3</span>
-                <span id="output-label">Ciphertext Output</span>
-              </label>
-              <button type="button" id="btn-copy" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Copy Result</button>
-            </div>
-            <textarea id="output-text" rows="5" readonly placeholder="Result will appear here..." class="studio-input w-full resize-none font-mono text-sm bg-slate-100/80 dark:bg-slate-900/80"></textarea>
-          </div>
-        </div>
-
-        <!-- Action Button & Math Breakdown -->
-        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p id="status-msg" class="text-xs font-mono text-slate-500 dark:text-slate-400"></p>
-          <button type="button" id="btn-execute" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-emerald-500 hover:opacity-95 text-white font-bold text-sm shadow-md transition-all active:scale-[0.98]">
-            Execute Operation
-          </button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ربط ملفات الجافاسكريبت بالترتيب الصحيح -->
-  <script src="ciphers.js"></script>
-  <script src="samples.js"></script>
-  <script src="app.js"></script>
+    <script src="ciphers.js"></script>
+    <script src="samples.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
